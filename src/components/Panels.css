@@ -1,0 +1,182 @@
+/* Responsive Panel Styles */
+
+/* Stats Panel Responsive - Premium Styling */
+.stats-panel {
+  position: fixed;
+  top: 90px;
+  left: 20px;
+  background: #f9fafb;
+  backdrop-filter: blur(20px);
+  padding: 24px;
+  border-radius: 12px;
+  /* Multi-layered soft shadow for depth */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  min-width: 260px;
+  max-width: 280px;
+  animation: slideInLeft 0.5s ease-out;
+}
+
+/* Filter Panel Responsive - Premium Styling */
+.filter-panel {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  background: #f9fafb;
+  backdrop-filter: blur(20px);
+  padding: 24px;
+  border-radius: 12px;
+  /* Multi-layered soft shadow for depth */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  min-width: 280px;
+  max-width: 300px;
+  animation: slideInRight 0.5s ease-out;
+}
+
+/* Legend Responsive - Premium Styling */
+.legend-panel {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #f9fafb;
+  backdrop-filter: blur(20px);
+  padding: 20px;
+  border-radius: 12px;
+  /* Multi-layered soft shadow for depth */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  min-width: 200px;
+  max-width: 220px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  .stats-panel,
+  .filter-panel,
+  .legend-panel {
+    min-width: 220px;
+    max-width: 240px;
+    padding: 18px;
+  }
+
+  .stats-panel {
+    top: 80px;
+    left: 16px;
+  }
+
+  .filter-panel {
+    top: 80px;
+    right: 16px;
+  }
+
+  .legend-panel {
+    bottom: 16px;
+    left: 16px;
+  }
+}
+
+/* Mobile landscape and below */
+@media (max-width: 768px) {
+  .stats-panel,
+  .filter-panel {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    width: calc(100% - 32px);
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .stats-panel {
+    top: auto;
+    bottom: 16px;
+    animation: slideInBottom 0.5s ease-out;
+  }
+
+  .filter-panel {
+    top: 76px;
+    bottom: auto;
+    right: auto;
+    animation: slideInTop 0.5s ease-out;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+
+  .legend-panel {
+    display: none; /* Hide legend on mobile, info is in stats panel */
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .stats-panel,
+  .filter-panel {
+    min-width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .stats-panel {
+    bottom: 12px;
+  }
+
+  .filter-panel {
+    top: 68px;
+  }
+}
+
+/* Collapse button styling - Always visible with accessibility */
+.collapse-button {
+  display: inline-block !important;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+}
+
+.collapse-button:hover {
+  opacity: 1;
+  background: #f7fafc !important;
+}
+
+.collapse-button:focus-visible {
+  outline: 2px solid #4299e1;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.collapse-button:active {
+  background: #edf2f7 !important;
+}
+
+/* Additional animations for mobile */
+@keyframes slideInBottom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes slideInTop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
